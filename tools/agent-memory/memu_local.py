@@ -133,7 +133,7 @@ class LocalMemoryService:
     ) -> None:
         if not resource_url:
             return
-        path = Path(resource_url)
+        path = Path(resource_url).resolve()
         text = path.read_text(encoding="utf-8")
         meta, body, title = parse_document(text, path)
         rel = str(path.relative_to(ROOT)) if _is_relative(path, ROOT) else str(path)
