@@ -1,0 +1,38 @@
+version: 1
+
+# Machine-enforced by tools/agent-memory/guardrails.py. Documented here so the
+# policy is reviewable independently of the implementation.
+
+workspace:
+  # Agents must operate inside the repository working tree.
+  require_cwd_inside_repo: true
+  block_absolute_paths_outside_repo: true
+
+dangerous_commands:
+  # Regexes (see guardrails.py) that are blocked in agent tool use.
+  - "rm -rf /"
+  - "rm -rf ."
+  - "git clean -fdx"
+  - "sudo ..."
+  - "chmod -R 777"
+  - "chown -R ..."
+  - "curl ... | sh|bash"
+  - "wget ... | sh|bash"
+  - "dd if=..."
+  - "mkfs..."
+  - "fork bomb"
+
+secret_paths:
+  # Diffs touching these are flagged before commit.
+  - ".env"
+  - "id_rsa"
+  - "id_ed25519"
+  - "credentials"
+  - "secrets"
+  - "private key"
+
+generated_artifacts_must_not_be_committed:
+  - ".memories/.local/"
+  - ".memories/generated/"
+  - "*.sqlite"
+  - "*.db"

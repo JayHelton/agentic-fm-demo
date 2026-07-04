@@ -1,0 +1,13 @@
+# Local org-memory tooling dependencies.
+#
+# memu-py provides the local MemoryService runtime (index + retrieval).
+# It targets Python 3.13+. When it (or Ollama) is unavailable, the tooling
+# falls back to a dependency-free local retriever, so only pyyaml + dotenv
+# are strictly required to run the CLI, guardrails, and validators.
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31.0
+
+# Optional: the actual MemU local runtime (Python 3.13+).
+# Uncomment to enable MemU-backed indexing/retrieval instead of the fallback.
+# memu-py[document]>=0.1.0

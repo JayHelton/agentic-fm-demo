@@ -1,0 +1,27 @@
+---
+description: Conserve model spend and warn before premium model usage.
+alwaysApply: true
+---
+
+# Model Cost Control
+
+Default to the cheapest capable model.
+
+Before choosing a premium model or max context:
+
+1. Narrow the task to a single workspace.
+2. Retrieve local memory (`preflight.sh`) and read `.agent/context/current.md`.
+3. Use task scripts.
+4. Try the default/cheap model first.
+5. Escalate only with a clear reason.
+
+Premium usage requires explicit approval when:
+
+- the task asks for entire-codebase / whole-monorepo analysis
+- the task is a massive or cross-team refactor
+- auth, secrets, migrations, or production incidents are involved
+- the prompt asks for Opus, high reasoning, maximum context, or similar
+
+The machine-readable policy is `.memories/policy/model-selection.yml`, enforced
+by `tools/agent-memory/cost_guard.py`, which writes `.agent/context/model-warning.md`.
+Cursor rules guide the model; the wrapper scripts and Git hooks enforce behavior.

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Final local safety net. Enable once with:
+#   git config core.hooksPath .githooks
+
+PYTHON="${PYTHON:-python3}"
+
+"$PYTHON" tools/agent-memory/validate_memory.py
+"$PYTHON" tools/agent-memory/guardrails.py diff-secrets
+
+blocked="$(git diff --cached --name-only \
+  | grep -E '^\.memories/(\.local|generated)/' \
+  | grep -v -E '/README\.md$' || true)"
+if [ -n "$blocked" ]; then
+  echo "Do not commit generated/local MemU artifacts (only their README.md):"
+  echo "$blocked"
+  exit 1
+fi
