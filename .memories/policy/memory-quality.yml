@@ -1,0 +1,46 @@
+version: 1
+
+# Consumed as documentation by reviewers and enforced (where machine-checkable)
+# by tools/agent-memory/validate_memory.py.
+
+frontmatter:
+  required_keys:
+    - id
+    - type
+    - status
+    - scope
+    - confidence
+  allowed_status:
+    - inbox
+    - approved
+    - deprecated
+  allowed_confidence:
+    - low
+    - medium
+    - high
+
+approved_requirements:
+  - "confidence must not be low"
+  - "must not contain TODO placeholders"
+  - "must be source-backed (link a PR, commit, CI run, or file path)"
+  - "must be concise and durable, not a one-off run log"
+  - "must not contain secrets or credentials"
+
+promotion:
+  from: .memories/inbox/
+  to: .memories/approved/
+  method: "human or reviewer distills candidate memory in a pull request"
+  never: "agents must not auto-promote inbox memory to approved"
+
+quality_bar:
+  approved:
+    - reviewed
+    - durable
+    - concise
+    - source-backed
+    - safe to retrieve automatically
+  inbox:
+    - may be noisy
+    - may be wrong
+    - may include one-off context
+    - must not be injected as truth by default

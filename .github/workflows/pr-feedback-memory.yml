@@ -1,0 +1,37 @@
+name: Capture PR Feedback Memory
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  capture-pr-feedback:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install deps
+        run: pip install requests pyyaml
+
+      - name: Capture PR feedback as candidate memory
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .memories/inbox/pr-feedback
+          python tools/agent-memory/github_pr_feedback.py \
+            --owner "${{ github.repository_owner }}" \
+            --repo "$(basename '${{ github.repository }}')" \
+            --pr "${{ github.event.pull_request.number }}" \
+            --out ".memories/inbox/pr-feedback/pr-${{ github.event.pull_request.number }}.md"
+
+      - name: Upload candidate memory
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-feedback-memory
+          path: .memories/inbox/pr-feedback/

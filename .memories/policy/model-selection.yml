@@ -1,0 +1,74 @@
+version: 1
+
+default_policy:
+  memory_ingestion: local_only
+  retrieval: local_only
+  coding_default: cheap_or_auto
+  premium_requires_explicit_approval: true
+
+local_memory_models:
+  chat:
+    provider: ollama
+    model: qwen2.5-coder:7b
+    reason: "Free local memory extraction and summarization."
+  embedding:
+    provider: ollama
+    model: nomic-embed-text
+    reason: "Free local vector retrieval."
+
+agent_defaults:
+  cursor:
+    recommended: "Auto or default composer model"
+    avoid_by_default:
+      - "third-party frontier models for tiny edits"
+      - "max context unless necessary"
+  claude:
+    recommended: "Sonnet-class model for normal coding"
+    premium:
+      - "Opus"
+      - "Fable"
+      - "Mythos"
+  codex:
+    recommended: "Codex default or lower reasoning for normal edits"
+    premium:
+      - "high reasoning"
+      - "very long context"
+      - "large multi-file autonomous runs"
+
+# Adapted to this monorepo: small, well-scoped tasks against a single
+# workspace (frontend / api / etl / shared) should never need premium.
+premium_triggers:
+  prompt_contains:
+    - "entire codebase"
+    - "whole monorepo"
+    - "all workspaces"
+    - "massive refactor"
+    - "rewrite everything"
+    - "cross-team migration"
+    - "deep architecture"
+    - "security critical"
+    - "auth"
+    - "secrets"
+    - "production incident"
+
+expensive_model_patterns:
+  - "opus"
+  - "fable"
+  - "mythos"
+  - "gpt-5.3-codex high"
+  - "high reasoning"
+  - "maximum context"
+  - "max mode"
+
+rules:
+  - id: local-memory-only
+    severity: block
+    text: "Memory ingestion and retrieval must use local MemU/Ollama (or the local fallback) by default."
+
+  - id: premium-model-warning
+    severity: warn
+    text: "Premium models require a reason, a smaller-model attempt, or explicit approval."
+
+  - id: shrink-context-first
+    severity: warn
+    text: "Before using a larger model, narrow retrieval, reduce files, and use task scripts."

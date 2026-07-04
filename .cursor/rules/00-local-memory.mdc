@@ -1,0 +1,32 @@
+---
+description: Use local .memories + MemU before and after coding work.
+alwaysApply: true
+---
+
+# Local Engineering Memory
+
+Before editing code, run:
+
+```bash
+./tools/agent-memory/preflight.sh cursor "<task description>"
+```
+
+Then read:
+
+- `.agent/context/current.md`
+- `.agent/context/model-warning.md`
+
+Rules:
+
+- `.memories/approved/` is the source of truth.
+- `.memories/inbox/` contains unapproved candidate memories.
+- Do not treat inbox memory as approved.
+- Do not auto-promote memories (inbox → approved is a reviewed PR).
+- Use local MemU/Ollama (or the local fallback) for memory ingestion and retrieval.
+- Do not use cloud MemU APIs.
+
+After work, run:
+
+```bash
+./tools/agent-memory/postrun.sh cursor "<task description>"
+```

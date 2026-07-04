@@ -1,0 +1,26 @@
+---
+description: Use deterministic task scripts instead of inventing commands.
+alwaysApply: true
+---
+
+# Task Scripts
+
+This is an npm-workspaces monorepo. Do not guess lint/test commands. Use:
+
+```bash
+./tools/agent-memory/run-task-checks.sh standard     # lint + typecheck (all workspaces)
+./tools/agent-memory/run-task-checks.sh frontend     # @demo/frontend
+./tools/agent-memory/run-task-checks.sh backend      # @demo/api
+./tools/agent-memory/run-task-checks.sh etl          # @demo/etl
+./tools/agent-memory/run-task-checks.sh shared       # @demo/shared
+./tools/agent-memory/run-task-checks.sh migrations   # @demo/api migrations
+```
+
+Pick the narrowest kind that covers your change. Run `standard` for cross-team
+edits (e.g. changing a `@demo/shared` type that ripples into etl/api/frontend).
+
+Conventions:
+
+- Tests use Node's built-in runner via tsx (`node --import tsx --test`). No Jest/Vitest.
+- Frontend tests must be DOM-free (pure logic) — the root `npm test` runs under plain Node.
+- Every workspace extends `@demo/config` for tsconfig + ESLint. Do not fork config per team.
