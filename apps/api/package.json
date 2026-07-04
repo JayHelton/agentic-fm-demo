@@ -1,0 +1,29 @@
+{
+  "name": "@demo/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTTP API that serves the SWAPI dataset produced by the ETL.",
+  "type": "module",
+  "main": "./src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test:migrations": "node --import tsx --test \"src/migrations.test.ts\"",
+    "migrate": "tsx src/migrate.ts"
+  },
+  "dependencies": {
+    "@demo/etl": "*",
+    "@demo/shared": "*",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@demo/config": "*",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21"
+  }
+}

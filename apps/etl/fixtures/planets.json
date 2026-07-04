@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Tatooine",
+    "population": "200000",
+    "terrain": "desert",
+    "climate": "arid",
+    "diameter": "10465",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/1"
+  },
+  {
+    "name": "Alderaan",
+    "population": "2000000000",
+    "terrain": "grasslands, mountains",
+    "climate": "temperate",
+    "diameter": "12500",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/2"
+  },
+  {
+    "name": "Naboo",
+    "population": "4500000000",
+    "terrain": "grassy hills, swamps, forests, mountains",
+    "climate": "temperate",
+    "diameter": "12120",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/8"
+  },
+  {
+    "name": "Kashyyyk",
+    "population": "45000000",
+    "terrain": "jungle, forests, lakes, rivers",
+    "climate": "tropical",
+    "diameter": "12765",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/14"
+  },
+  {
+    "name": "Stewjon",
+    "population": "unknown",
+    "terrain": "grass",
+    "climate": "temperate",
+    "diameter": "0",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/20"
+  },
+  {
+    "name": "Dagobah",
+    "population": "unknown",
+    "terrain": "swamp, jungles",
+    "climate": "murky",
+    "diameter": "8900",
+    "residents": [],
+    "films": [],
+    "url": "https://swapi.info/api/planets/28"
+  }
+]

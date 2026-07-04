@@ -1,0 +1,25 @@
+{
+  "name": "@demo/etl",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fake ETL: ingests SWAPI resources, normalizes + aggregates them, writes a dataset the API serves.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@demo/shared": "*"
+  },
+  "devDependencies": {
+    "@demo/config": "*"
+  }
+}

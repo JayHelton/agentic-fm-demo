@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# ETL / API generated dataset (rebuildable from SWAPI or fixtures)
+data/
+
+# Local env
+.env
+
+# Local, per-run agent context and logs (never the source of truth)
+.agent/
+
+# Local MemU runtime + generated index (rebuilt from .memories/approved).
+# The directories are kept (README committed); their contents are ignored.
+.memories/.local/*
+!.memories/.local/README.md
+.memories/generated/*
+!.memories/generated/README.md
+*.sqlite
+*.sqlite3
+*.db
+
+# Candidate memory captured by agents/CI is noisy; keep the folders, ignore
+# the captured files. Teams may still commit curated inbox items via PR with
+# `git add -f` if they choose.
+.memories/inbox/agent-runs/*
+!.memories/inbox/agent-runs/.gitkeep
+.memories/inbox/ci-failures/*
+!.memories/inbox/ci-failures/.gitkeep
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,34 @@
+{
+  "name": "agentic-fm-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo monorepo (frontend + api + fake etl) shared across teams, wired to a local .memories / MemU org-memory workflow.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:server": "npm run test -w @demo/api",
+    "test:migrations": "npm run test:migrations -w @demo/api",
+    "test:shared": "npm run test -w @demo/shared",
+    "test:etl": "npm run test -w @demo/etl",
+    "build": "npm run build --workspaces --if-present",
+    "etl": "npm run start -w @demo/etl",
+    "dev:api": "npm run dev -w @demo/api",
+    "dev:frontend": "npm run dev -w @demo/frontend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}

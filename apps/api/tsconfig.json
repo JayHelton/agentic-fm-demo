@@ -1,0 +1,10 @@
+{
+  "extends": "@demo/config/tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node"],
+    "verbatimModuleSyntax": false
+  },
+  "include": ["src"]
+}
